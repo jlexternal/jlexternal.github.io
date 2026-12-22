@@ -1,0 +1,1 @@
+<li class="updates__item"><span class="updates__date">{{ include.item.date | date: "%-d %b %Y" }}</span> <span class="updates__kind">{% if include.item.collection == "posts" %}Blog post{% else %}Tool{% endif %}</span> <a href="{{ base_path }}{{ include.item.url }}">{{ include.item.title }}</a></li>
