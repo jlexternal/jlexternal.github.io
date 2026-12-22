@@ -85,3 +85,55 @@
 @include breakpoint($x-large) {
   .greedy-nav .visible-links li.masthead__menu-item--lg { width: 263px - 16px; }
 }
+
+/* "Laid out by grammar": the post as vstf lays it out, in place of the post */
+.vstf-post { margin: 0.8em 0 1.4em; font-size: 0.8em; color: $gray; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.9em; }
+.vstf-post__tabs { display: inline-flex; border: 1px solid $border-color; border-radius: 999px; padding: 2px; background: #fff; }
+.vstf-post__tab { font: inherit; font-weight: 600; color: $gray; background: none; border: 0; border-radius: 999px; padding: 0.3em 0.9em; cursor: pointer; }
+.vstf-post__tab:hover { color: $text-color; }
+.vstf-post__tab[aria-pressed="true"] { color: #fff; background: $link-color; }
+.vstf-post__info { position: relative; }
+.vstf-post__info summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; border: 1px solid $gray; border-radius: 50%; color: $gray;
+  font: italic 700 0.95em/1 Georgia, serif; user-select: none; }
+.vstf-post__info summary::-webkit-details-marker { display: none; }
+.vstf-post__info summary:hover, .vstf-post__info[open] summary { color: $link-color; border-color: $link-color; }
+.vstf-post__note { position: absolute; z-index: 5; top: calc(100% + 0.5em); left: -1em; width: 26em; max-width: 80vw;
+  padding: 0.8em 1em; background: #fff; border: 1px solid $border-color; border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); color: $text-color; font-size: 0.95em; line-height: 1.45; }
+.vstf-post__note p { margin: 0 0 0.6em; font-size: 1em; }
+.vstf-post__note p:last-child { margin: 0; }
+.vstf-post__status:empty { display: none; }
+.vstf-post__status { flex-basis: 100%; color: $text-color; }
+
+.vstf-reader {
+  --step: 1.6em; --rule: #{$border-color}; --muted: #{$gray}; --accent: #{$link-color}; --image-dim: 1; --image-backing: transparent;
+  --c-connector: #0b7261; --c-negation: #b3202c; --c-name: #2a5db0; --c-number: #8a5a00; --c-quote: #7b3fa0; --c-aside: #6b675f;
+  line-height: 1.55;
+  .block { margin-bottom: 1.6em; }
+  .block.li { display: flex; gap: 0.6em; margin-bottom: 1.1em; }
+  .block.li > span { color: var(--muted); }
+  .block.quote { border-left: 3px solid var(--rule); padding-left: 1em; }
+  .sentence { margin-bottom: 0.7em; }
+  .line { padding-left: calc(var(--level) * var(--step)); text-indent: 0; }
+  @media (max-width: 40rem) { .line { padding-left: calc(var(--level) * var(--step) + 2.5em); text-indent: -2.5em; } }
+  h1 { display: none; } /* the post's title is already above */
+  h2, h3, h4 { margin: 1.6em 0 0.8em; }
+  figure { margin: 0 0 1.8em; }
+  figure { display: block; }
+  figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; cursor: pointer; }
+  figure img.inverted { filter: invert(1) hue-rotate(180deg); }
+  figcaption { font-size: 0.8em; color: var(--muted); margin-top: 0.4em; text-align: center; }
+  .table { overflow-x: auto; margin: 0 0 1.8em; }
+  .table table { font-size: 0.85em; }
+  .ref { font-size: 0.85em; padding-left: 1.5em; text-indent: -1.5em; margin: 0 0 0.6em; overflow-wrap: anywhere; }
+  .missing { color: var(--muted); font-style: italic; }
+  .cue { color: var(--cue, inherit); }
+  &[data-cues~=number] .number { --cue: var(--c-number); }
+  &[data-cues~=name] .name { --cue: var(--c-name); }
+  &[data-cues~=connector] .connector { --cue: var(--c-connector); }
+  &[data-cues~=quote] .quote-mark { --cue: var(--c-quote); }
+  &[data-cues~=aside] .aside { --cue: var(--c-aside); font-style: italic; }
+  &[data-cues~=negation] .negation { --cue: var(--c-negation); text-decoration: underline 1px; text-underline-offset: 0.2em; }
+  a { color: inherit; text-decoration: underline 1px var(--accent); text-underline-offset: 0.2em; }
+}

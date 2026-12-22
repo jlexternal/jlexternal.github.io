@@ -1,0 +1,13 @@
+<div class="vstf-post">
+  <span class="vstf-post__tabs" role="group" aria-label="How to show the post"><button type="button" class="vstf-post__tab" data-mode="original" aria-pressed="true">Original</button><button type="button" class="vstf-post__tab" data-mode="vstf" aria-pressed="false">View through vstf</button></span>
+  <details class="vstf-post__info">
+    <summary aria-label="What is vstf?" title="What is vstf?">i</summary>
+    <div class="vstf-post__note">
+      <p><strong>vstf</strong> lays out each sentence by its grammar: every phrase gets its own line, indented under the word it belongs to, so long sentences are easier to follow.</p>
+      <p>It runs in your browser, and nothing is sent anywhere. The first time, it downloads a 6.6 MB grammar model, kept for later visits. It is English only, and about 90% right about which word belongs to which.</p>
+      <p><a href="/vstf-web/" id="vstf-post-open">Open this post in the full tool ↗</a> · <a href="{{ '/tools/vstf/' | relative_url }}">About vstf</a></p>
+    </div>
+  </details>
+  <span id="vstf-post-status" class="vstf-post__status" role="status"></span>
+</div>
+<script type="module" src="{{ '/assets/js/vstf-post.js' | relative_url }}"></script>
