@@ -4,6 +4,7 @@ date: 2026-11-30
 permalink: /posts/2026/11/equiangular-coding/
 redirect_from:
   - /posts/2026/12/equiangular-coding/
+preview_image: /images/equiangular-coding/voyager1_jupiter_banner.jpg
 excerpt: "As far apart as possible, but not orthogonal: equiangular coding axes in an RNN's hidden layer, and how they connect to space-probe codes and sphere packing."
 tags:
   - neural representations
@@ -209,6 +210,9 @@ Shannon's picture of a noisy channel treats each codeword as the centre of a bal
 Minimizing the worst $$\vert \cos\vert $$ between unit vectors, as in sections 1–4, is a packing problem too. Because $$v$$ and $$-v$$ count as the same, it packs *lines* through the origin rather than points on a sphere. That is packing in projective space, the simplest Grassmannian, and it is the problem studied by Conway, Hardin & Sloane.
 
 ### Voyager, the Golay code and Viazovska
+
+<p align="center"><img src="/images/equiangular-coding/voyager1_jupiter_great_red_spot.jpg" width="560" alt="Jupiter's Great Red Spot and the turbulent cloud bands around it, photographed by Voyager 1"></p>
+<p align="center"><em>Jupiter's Great Red Spot, photographed by Voyager 1 on 25 February 1979 from 9.2 million km away, during the encounter whose images were sent home using the Golay code. Image: NASA/JPL (public domain).</em></p>
 
 Voyager encoded its Jupiter and Saturn images with the Golay code before switching to Reed–Solomon codes. The extended $$[24, 12, 8]$$ Golay code is the starting point for building the **Leech lattice**. Building on Viazovska's 2016 solution in dimension 8 (where the $$E_8$$ lattice can be built the same way from the $$[8, 4, 4]$$ extended Hamming code), Cohn, Kumar, Miller, Radchenko and Viazovska proved that the Leech lattice is the densest sphere packing in 24 dimensions.
 
