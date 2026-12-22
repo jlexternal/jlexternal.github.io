@@ -4,7 +4,7 @@ date: 2026-11-30
 permalink: /posts/2026/11/equiangular-coding/
 redirect_from:
   - /posts/2026/12/equiangular-coding/
-preview_image: /images/equiangular-coding/voyager1_jupiter_banner.jpg
+preview_image: /images/equiangular-coding/card_jupiter_packing.jpg
 excerpt: "As far apart as possible, but not orthogonal: equiangular coding axes in an RNN's hidden layer, and how they connect to space-probe codes and sphere packing."
 tags:
   - neural representations
@@ -206,6 +206,9 @@ So the mutually unbiased bases of section 3 are literally the codebook that carr
 ### Codes are sphere packings
 
 Shannon's picture of a noisy channel treats each codeword as the centre of a ball of likely noise. Decoding works when those balls don't overlap, so a good code is a good packing. For $$\pm 1$$ codewords of length $$N$$, Hamming distance $$d$$ and angle are the same thing: $$\cos\theta = 1 - 2d/N$$.
+
+<p align="center"><img src="/images/equiangular-coding/codes_as_packing.png" width="760" alt="Left: four codewords on a circle, each inside a large noise ball, with a noisy received point decoded to its nearest codeword. Right: eight codewords on the same circle, with smaller balls."></p>
+<p align="center"><em>Each codeword gets a ball of received signals that still decode to it. Four codewords (left, the 2D version of the Hadamard code) leave room for big balls; eight (right) carry more messages, but their balls must shrink.</em></p>
 
 Minimizing the worst $$\vert \cos\vert $$ between unit vectors, as in sections 1–4, is a packing problem too. Because $$v$$ and $$-v$$ count as the same, it packs *lines* through the origin rather than points on a sphere. That is packing in projective space, the simplest Grassmannian, and it is the problem studied by Conway, Hardin & Sloane.
 
