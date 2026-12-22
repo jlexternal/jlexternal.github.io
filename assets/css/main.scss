@@ -156,7 +156,9 @@
 }
 
 
-/* Type: Literata for titles and headings, Inter for text; dates and labels in small capitals */
+/* Type: Inter for titles, headings and text, except the text of posts, which is in Georgia like
+   the vstf tool; dates and labels in small capitals */
+.page--post .page__content, .page--post .vstf-reader, .footnote-preview { font-family: $reading-font-family; }
 .page__title { font-size: 2.4em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
 @media (max-width: 600px) { .page__title { font-size: 1.9em; } }
 h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
