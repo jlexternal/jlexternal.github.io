@@ -156,9 +156,12 @@
 }
 
 
-/* Type: IBM Plex Sans for titles and headings, Inter for text, except the text of posts, which is in
-   Georgia like the vstf tool; dates and labels in small capitals */
-.page--post .page__content, .page--post .vstf-reader, .footnote-preview { font-family: $reading-font-family; }
+/* Type: IBM Plex Sans for titles and headings, Georgia for reading, like the vstf tool, and Inter for
+   the menu, dates, labels and buttons; dates and labels in small capitals */
+.page__content, .archive, .tool-page, .vstf-reader, .footnote-preview { font-family: $reading-font-family; }
+.page__meta, .page__date, .updates__date, .updates__kind, .updates__more summary, .latest-post__meta, .latest-post__more,
+.home-profile__meta, .home-profile__links, .chapter .when, .pub__links, .tool-page__crumbs, .tool-page__links {
+  font-family: $global-font-family; }
 .page__title { font-size: 2.4em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
 @media (max-width: 600px) { .page__title { font-size: 1.9em; } }
 h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
