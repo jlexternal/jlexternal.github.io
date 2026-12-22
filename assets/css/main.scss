@@ -80,7 +80,7 @@
     padding-right: 0;
     white-space: normal;
     line-height: 1.15;
-    a { padding: 0; text-wrap: balance; }
+    a { padding: 0; margin-right: 0; text-wrap: balance; } // the column already leaves the gap
   }
   // Less padding, so the two-line title fits inside the 70px bar, centred on the menu.
   .masthead__inner-wrap { padding-top: 0.72em; padding-bottom: 0.72em; }
