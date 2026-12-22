@@ -59,3 +59,14 @@
 
 .page__content a.latest-post, .page__content a.latest-post:hover { text-decoration: none; }
 @media (max-width: 600px) { .updates__item { grid-template-columns: 1fr; gap: 0; } }
+
+/* Tool pages: a tool running in a frame inside the site's layout */
+.tool-page { max-width: 1100px; margin: 2em auto 3em; padding: 0 1.5em; }
+.tool-page__crumbs { font-size: 0.8em; color: $gray; margin: 0 0 0.6em; }
+.tool-page__crumbs a { color: $gray; }
+.tool-page__title { margin: 0 0 0.3em; }
+.tool-page__lede { font-size: 1.05em; margin: 0 0 0.4em; max-width: 46em; }
+.tool-page__links { font-size: 0.85em; margin: 0 0 1.2em; }
+.tool-page__links a { margin-right: 1.2em; }
+.tool-frame { display: block; width: 100%; height: calc(100vh - 160px); min-height: 560px; max-height: 900px; border: 1px solid $border-color; border-radius: 12px; background: #fff; }
+.tool-page__fine { font-size: 0.8em; color: $gray; margin: 0.8em 0 0; }
