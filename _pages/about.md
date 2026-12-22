@@ -11,6 +11,21 @@ redirect_from:
 
 Chasing curiosity through cognitive science, AI, physics, music, non-profits and startups. The thread running through most of it is how people, and the stuff we build, make sense of an uncertain world.
 
+{% comment %}Latest post: the newest blog post as a card, with its preview_image if it has one.{% endcomment %}
+{% assign latest = site.posts.first %}
+{% if latest %}
+<h2 class="updates__title">Latest post</h2>
+<a class="latest-post" href="{{ base_path }}{{ latest.url }}">
+{%- if latest.preview_image -%}<img class="latest-post__image" src="{{ base_path }}{{ latest.preview_image }}" alt="">{%- endif -%}
+<span class="latest-post__body">
+<span class="latest-post__meta">{{ latest.date | date: "%-d %B %Y" }} · {% assign post = latest %}{% include read-time.html %}</span>
+<span class="latest-post__title">{{ latest.title }}</span>
+<span class="latest-post__excerpt">{{ latest.excerpt | strip_html | strip }}</span>
+<span class="latest-post__more">Read the post →</span>
+</span>
+</a>
+{% endif %}
+
 {% comment %}Recent updates: blog posts and portfolio tools, newest first. Shows 4, and up to 8 more under "Show more".{% endcomment %}
 {% assign updates = site.posts | concat: site.portfolio | sort: "date" | reverse %}
 <h2 class="updates__title">Recent updates</h2>
