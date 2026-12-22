@@ -191,6 +191,13 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
 .home-profile__links a:hover { color: $link-color; }
 .home-profile__links i { color: $gray; width: 1.1em; text-align: center; }
 .home-profile__links a:hover i { color: $link-color; }
+// Below 1280px the text column is too narrow for three columns: the links go under
+// the intro, in a row.
+@media (max-width: 1279px) {
+  .home-profile { grid-template-columns: 1fr 8em; gap: 0 1.4em; grid-template-areas: "head photo" "intro photo" "links links"; }
+  .home-profile__links { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; margin-top: 1.2em; border: 0; }
+  .home-profile__links li { margin: 0; }
+}
 @media (max-width: 760px) {
   .home-profile { grid-template-columns: 1fr 6.5em; gap: 0 1.2em; grid-template-areas: "head photo" "intro intro" "links links"; }
   .home-profile__title { font-size: 1.9em; }
