@@ -136,8 +136,9 @@ async function drawEquations(texes) {
         if (ex) svg.setAttribute(side, (ex * 9.4).toFixed(1) + "px");
       }
       svg.removeAttribute("style");
-      svg.insertAdjacentHTML("afterbegin",
-        "<style>svg{color:#1a1a1a}@media (prefers-color-scheme:dark){svg{color:#e6e6e6}}</style>");
+      // Dark, always: the blog is always light, whatever the system's setting.
+      svg.setAttribute("color", "#1a1a1a");
+      svg.insertAdjacentHTML("afterbegin", "<style>svg{color:#1a1a1a}</style>");
       const xml = new XMLSerializer().serializeToString(svg);
       pictures.push("data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml))));
     }

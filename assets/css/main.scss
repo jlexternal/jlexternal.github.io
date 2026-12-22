@@ -123,6 +123,7 @@
   figure { display: block; }
   figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; cursor: pointer; }
   figure img.inverted { filter: invert(1) hue-rotate(180deg); }
+  figure.equation img, figure.equation img.inverted { filter: none; cursor: auto; pointer-events: none; } /* no click-to-invert */
   figcaption { font-size: 0.8em; color: var(--muted); margin-top: 0.4em; text-align: center; }
   .table { overflow-x: auto; margin: 0 0 1.8em; }
   .table table { font-size: 0.85em; }
