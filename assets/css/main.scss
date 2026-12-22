@@ -174,30 +174,23 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
 .pub__links a + a { margin-left: 0.35em; }
 .pub__links a:hover { border-color: $link-color; }
 
-/* Home: the profile, in the page instead of a sidebar. Links down the left; the
-   greeting and intro in the middle; the photo on the right. */
+/* Home: the profile, in the page instead of a sidebar: the greeting and intro on
+   the left; the photo on the right, with the profile links listed under it. */
 .home-profile {
-  display: grid; grid-template-columns: 8.5em 1fr 9em; gap: 0 1.6em; align-items: start; margin: 0 0 2.4em;
-  grid-template-areas: "links head photo" "links intro photo";
+  display: grid; grid-template-columns: 1fr 9em; gap: 0 1.8em; align-items: start; margin: 0 0 2.4em;
+  grid-template-areas: "head photo" "intro photo" "intro links";
 }
 .home-profile__head { grid-area: head; }
 .home-profile__photo { grid-area: photo; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid $border-color; }
 .home-profile__intro { grid-area: intro; margin: 0; }
-.home-profile__links { grid-area: links; list-style: none; margin: 0.4em 0 0; padding: 0.1em 0 0 0; font-size: 0.78em; border-right: 1px solid $border-color; }
+.home-profile__links { grid-area: links; list-style: none; margin: 1em 0 0; padding: 0; font-size: 0.78em; }
 .home-profile__title { margin: 0 0 0.15em; font-size: 2.4em; line-height: 1.1; letter-spacing: -0.02em; }
 .home-profile__meta { margin: 0 0 0.9em; color: $gray; font-size: 0.8em; line-height: 1.45; font-variant: all-small-caps; letter-spacing: 0.06em; }
-.home-profile__links li { margin: 0 0 0.7em; }
+.home-profile__links li { margin: 0 0 0.55em; }
 .home-profile__links a { display: inline-flex; align-items: center; gap: 0.55em; color: $text-color; text-decoration: none; }
 .home-profile__links a:hover { color: $link-color; }
 .home-profile__links i { color: $gray; width: 1.1em; text-align: center; }
 .home-profile__links a:hover i { color: $link-color; }
-// Below 1280px the text column is too narrow for three columns: the links go under
-// the intro, in a row.
-@media (max-width: 1279px) {
-  .home-profile { grid-template-columns: 1fr 8em; gap: 0 1.4em; grid-template-areas: "head photo" "intro photo" "links links"; }
-  .home-profile__links { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; margin-top: 1.2em; border: 0; }
-  .home-profile__links li { margin: 0; }
-}
 @media (max-width: 760px) {
   .home-profile { grid-template-columns: 1fr 6.5em; gap: 0 1.2em; grid-template-areas: "head photo" "intro intro" "links links"; }
   .home-profile__title { font-size: 1.9em; }
