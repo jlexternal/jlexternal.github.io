@@ -12,15 +12,23 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+// The width the menu items need. Not vlinksWidth(): the list stretches across
+// the bar, so that the site title sits left and the links right.
+function vlinksWidth() {
+  var w = 0;
+  $vlinks.children().each(function() { w += $(this).outerWidth(); });
+  return w;
+}
+
 function updateNav() {
 
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
   // The visible list is overflowing the nav
-  if($vlinks.width() > availableSpace) {
+  if(vlinksWidth() > availableSpace) {
 
     // Record the width of the list
-    breaks.push($vlinks.width());
+    breaks.push(vlinksWidth());
 
     // Move item to the hidden list
     $vlinks.children('*:not(.masthead__menu-item--lg)').last().prependTo($hlinks);
@@ -52,7 +60,7 @@ function updateNav() {
   $btn.attr("count", breaks.length);
 
   // Recur if the visible list is still overflowing the nav
-  if($vlinks.width() > availableSpace) {
+  if(vlinksWidth() > availableSpace) {
     updateNav();
   }
 
