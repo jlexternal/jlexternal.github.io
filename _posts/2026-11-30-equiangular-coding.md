@@ -105,6 +105,9 @@ In the paired bases $$Q_A U$$ and $$Q_B V$$, the cross-cosine matrix is **diagon
 
 Principal angles also **don't depend on the basis**. If the network represents A and B in the *same* subspace but rotates the coding axes within it, every principal angle is 0°, and principal angles report that nothing changed.
 
+<p align="center"><img src="/images/equiangular-coding/principal_angles.png" width="760" alt="Left: two planes sharing a line, tilted 35 degrees apart, with principal angles 0 and 35 degrees. Right: one plane with two sets of axes rotated 45 degrees from each other, with principal angles 0 and 0 degrees."></p>
+<p align="center"><em>Principal angles compare spans. Two different planes (left) have principal angles 0° and 35°. The same plane with rotated axes (right) has principal angles 0° and 0°, even though every A axis is 45° from every B axis.</em></p>
+
 The two measures answer different questions:
 
 | | measures | depends on |
