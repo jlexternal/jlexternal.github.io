@@ -162,6 +162,7 @@ async function postToDoc() {
   const originals = [...content.querySelectorAll("mjx-container")];
   const copies = [...copy.querySelectorAll("mjx-container")];
   const displayed = [];
+  const inline = [];
   originals.forEach((el, n) => {
     const item = found.get(el);
     const tex = item?.math ?? el.querySelector("mjx-assistive-mml")?.textContent ?? "";
@@ -173,7 +174,10 @@ async function postToDoc() {
       displayed.push(tex);
       copies[n].replaceWith(img);
     } else {
-      copies[n].replaceWith(document.createTextNode(texToText(tex)));
+      // One made-up word in place of the maths, so the parser sees one noun and
+      // never breaks a formula over two lines; it is typeset again once drawn.
+      copies[n].replaceWith(document.createTextNode(mathWord(inline.length)));
+      inline.push(tex);
     }
   });
 
@@ -196,9 +200,41 @@ async function postToDoc() {
   const md = htmlToDoc(copy.innerHTML, true);
   const pictures = await drawEquations(displayed).catch(() => null);
   // For the full tool, which can't be given the pictures: each equation as text.
-  const asText = md.replace(new RegExp("!\\[[^\\]]*\\]\\(" + escape(PLACEHOLDER) + "(\\d+)\\)", "g"),
-    (_, n) => texToText(displayed[n]));
-  return { md: pictures ? md : asText, asText, pictures, title };
+  // For the full tool, which can't typeset: all the maths as text.
+  const asText = md
+    .replace(new RegExp("!\\[[^\\]]*\\]\\(" + escape(PLACEHOLDER) + "(\\d+)\\)", "g"), (_, n) => texToText(displayed[n]))
+    .replace(MATH_WORD, (w) => texToText(inline[mathIndex(w)]));
+  const shown = pictures ? md
+    : md.replace(new RegExp("!\\[[^\\]]*\\]\\(" + escape(PLACEHOLDER) + "(\\d+)\\)", "g"), (_, n) => texToText(displayed[n]));
+  return { md: shown, asText, pictures, inline, title };
+}
+
+// The made-up words: "qmath" and a number in letters (qmatha, qmathb, …).
+const MATH_WORD = /\bqmath([a-z]+)\b/g;
+function mathWord(n) {
+  let w = "";
+  do { w = String.fromCharCode(97 + (n % 26)) + w; n = Math.floor(n / 26) - 1; } while (n >= 0);
+  return "qmath" + w;
+}
+function mathIndex(word) {
+  let n = 0;
+  for (const c of word.slice(5)) n = n * 26 + (c.charCodeAt(0) - 96);
+  return n - 1;
+}
+
+/** Puts the inline maths back where vstf drew its made-up words, and typesets it. */
+async function putMaths(into, inline) {
+  const walker = document.createTreeWalker(into, NodeFilter.SHOW_TEXT);
+  const found = [];
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (/qmath[a-z]/.test(t.data)) found.push(t);
+  if (!found.length) return;
+  for (const t of found) t.data = t.data.replace(MATH_WORD, (w) => "\\(" + inline[mathIndex(w)] + "\\)");
+  const mj = window.MathJax;
+  // Only where the new maths is: typesetting all of it again would also typeset the
+  // MathML that MathJax keeps hidden beside each formula, again and again.
+  const where = [...new Set(found.map((t) => t.parentElement).filter(Boolean))];
+  if (mj?.typesetPromise) await mj.typesetPromise(where).catch(() => {});
+  else for (const t of found) t.data = t.data.replace(/\\\((.*?)\\\)/g, (_, tex) => texToText(tex));
 }
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
@@ -248,9 +284,13 @@ async function startWorker() {
     } else if (data.type === "failed") {
       say(`Could not get the grammar model: ${data.reason}.`);
     } else if (data.type === "blocks" && data.id === asked) {
-      if (!drawn || drawn.id !== data.id) drawn = { id: data.id, drawing: new Drawing(reader), width: lineWidth() };
+      if (!drawn || drawn.id !== data.id) {
+        window.MathJax?.typesetClear?.([reader]);
+        drawn = { id: data.id, drawing: new Drawing(reader), width: lineWidth() };
+      }
       drawn.drawing.add(data.blocks);
       if (prepared.pictures) putEquations(reader, prepared.pictures);
+      putMaths(reader, prepared.inline);
       // vstf shows an image's alt text when it has no caption; the post's captions
       // are paragraphs of their own.
       for (const f of reader.querySelectorAll("figure")) {
