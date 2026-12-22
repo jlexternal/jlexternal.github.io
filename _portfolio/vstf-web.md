@@ -2,7 +2,7 @@
 title: "vstf: reading sentences by their grammar"
 excerpt: "A reading page that lays out English sentences by their grammar, giving each phrase its own line, indented under the word it belongs to. It runs entirely in the browser, so your text is never sent anywhere. [Open it](https://jlexternal.github.io/vstf-web/) · [Code](https://github.com/jlexternal/vstf-web)"
 collection: portfolio
-date: 2026-12-21
+date: 2026-12-15
 link: https://jlexternal.github.io/vstf-web/
 ---
 
