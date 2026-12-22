@@ -199,3 +199,13 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
   .home-profile__links li { margin: 0; }
 }
 
+
+/* Footnote previews: the note's text in a box by its number (assets/js/footnote-preview.js) */
+.footnote-preview {
+  position: absolute; z-index: 50; box-sizing: border-box; width: max-content; max-width: min(24em, calc(100vw - 24px));
+  padding: 0.8em 1em; background: #fffcef; color: $text-color; border: 1px solid $border-color; border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14); font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+.footnote-preview[hidden] { display: none; }
+.footnote-preview p { margin: 0; font-size: inherit; }
+.footnote-preview p + p { margin-top: 0.6em; }
