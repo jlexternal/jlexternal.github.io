@@ -10,7 +10,9 @@
 // SVG pictures, drawn by a second MathJax in a hidden frame.
 
 const MATHJAX_SVG = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js";
-const PLACEHOLDER = "https://vstf.invalid/equation/";
+// vstf takes only web addresses for images, as the Python vstf does, so equations go
+// in under this address and their pictures are put in once they are drawn.
+const PLACEHOLDER = location.origin + "/vstf-equation/";
 
 // --- TeX to plain text, for inline maths ---
 
@@ -190,11 +192,26 @@ async function postToDoc() {
   copy.prepend(h1);
 
   const { htmlToDoc } = await import("/vstf-web/page/paste.js");
-  let md = htmlToDoc(copy.innerHTML, true);
+  const md = htmlToDoc(copy.innerHTML, true);
   const pictures = await drawEquations(displayed).catch(() => null);
-  md = md.replace(new RegExp("!\\[([^\\]]*)\\]\\(" + PLACEHOLDER.replace(/[./]/g, "\\$&") + "(\\d+)\\)", "g"),
-    (_, alt, n) => (pictures ? `![${alt}](${pictures[n]})` : texToText(displayed[n])));
-  return { md, title };
+  // For the full tool, which can't be given the pictures: each equation as text.
+  const asText = md.replace(new RegExp("!\\[[^\\]]*\\]\\(" + escape(PLACEHOLDER) + "(\\d+)\\)", "g"),
+    (_, n) => texToText(displayed[n]));
+  return { md: pictures ? md : asText, asText, pictures, title };
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+
+/** Puts the pictures of the equations in, where vstf has drawn their images. */
+function putEquations(into, pictures) {
+  for (const img of into.querySelectorAll("img")) {
+    const src = img.getAttribute("src") ?? "";
+    if (!src.startsWith(PLACEHOLDER)) continue;
+    img.src = pictures[Number(src.slice(PLACEHOLDER.length))];
+    img.alt = "";
+    img.removeAttribute("title");
+    img.closest("figure")?.classList.add("equation");
+  }
 }
 
 // --- Laid out in place ---
@@ -232,6 +249,7 @@ async function startWorker() {
     } else if (data.type === "blocks" && data.id === asked) {
       if (!drawn || drawn.id !== data.id) drawn = { id: data.id, drawing: new Drawing(reader), width: lineWidth() };
       drawn.drawing.add(data.blocks);
+      if (prepared.pictures) putEquations(reader, prepared.pictures);
       // vstf shows an image's alt text when it has no caption; the post's captions
       // are paragraphs of their own.
       for (const f of reader.querySelectorAll("figure")) {
@@ -293,7 +311,7 @@ document.getElementById("vstf-post-open")?.addEventListener("click", async (e) =
   try {
     prepared ??= await postToDoc();
     localStorage.setItem("vstf.handoff",
-      JSON.stringify({ text: prepared.md, title: prepared.title, back: location.href, at: Date.now() }));
+      JSON.stringify({ text: prepared.asText, title: prepared.title, back: location.href, at: Date.now() }));
     location.href = VSTF;
   } catch (err) {
     say("Could not open it in vstf: " + err.message);
