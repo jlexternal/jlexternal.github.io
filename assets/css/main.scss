@@ -156,3 +156,15 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
 .greedy-nav .visible-links li.masthead__menu-item--lg a { font-family: $header-font-family; font-weight: 600; color: $text-color; }
 .latest-post { background: #fffdf9; }
 .latest-post__title { font-family: $header-font-family; }
+
+/* Publications */
+.pubs__heading { margin-top: 1.6em; }
+.pubs { list-style: none; margin: 0 0 1em; padding: 0; }
+.pub { margin: 0 0 1.3em; line-height: 1.55; }
+.pub__authors { color: $gray; }
+.pub__authors strong { color: $text-color; font-weight: 600; }
+.pub__year { color: $gray; }
+.pub__title { display: block; font-family: $header-font-family; font-weight: 600; font-size: 1.08em; line-height: 1.35; margin: 0.15em 0; color: $text-color; }
+.pub__venue { color: $text-color; }
+.pub__links a { display: inline-block; margin: 0.35em 0.5em 0 0; padding: 0.1em 0.7em; font-size: 0.78em; font-weight: 600; border: 1px solid $border-color; border-radius: 999px; text-decoration: none; }
+.pub__links a:hover { border-color: $link-color; }
