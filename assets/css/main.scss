@@ -95,6 +95,12 @@
 @include breakpoint($x-large) {
   .masthead__menu { @include suffix(2 of 12); }
 }
+// Laptop widths: a little less space between the links, so all five fit.
+@media (min-width: $large) and (max-width: $x-large - 1px) {
+  .greedy-nav .visible-links a { margin: 0 0.5rem; }
+  .greedy-nav .visible-links li.masthead__menu-item--lg a { margin: 0; }
+  .greedy-nav .visible-links li:last-child a { margin-right: 0; }
+}
 
 /* "Laid out by grammar": the post as vstf lays it out, in place of the post */
 .vstf-post { margin: 0.8em 0 1.4em; font-size: 0.8em; color: $gray; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.9em; }
