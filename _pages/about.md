@@ -1,7 +1,8 @@
 ---
 permalink: /
 title: "Hi, I'm Jun"
-author_profile: true
+author_profile: false
+hide_title: true
 redirect_from: 
   - /about/
   - /about.html
@@ -9,7 +10,7 @@ redirect_from:
 
 {% include base_path %}
 
-Chasing curiosity through cognitive science, AI, physics, music, people and business. The thread running through most of it is how people, and the stuff we build, make sense of an uncertain world.
+{% include home-profile.html %}
 
 {% comment %}Latest post: the newest blog post as a card, with its preview_image if it has one.{% endcomment %}
 {%- assign latest = site.posts.first -%}

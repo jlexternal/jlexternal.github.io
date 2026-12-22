@@ -72,23 +72,28 @@
 .tool-frame { display: block; width: 100%; height: calc(100vh - 160px); min-height: 560px; max-height: 900px; border: 1px solid $border-color; border-radius: 12px; background: #fff; }
 .tool-page__fine { font-size: 0.8em; color: $gray; margin: 0.8em 0 0; }
 
-/* Masthead: on wide screens the site title sits over the sidebar, on two lines,
-   so that the menu starts where the page content starts. */
+/* Masthead: on wide screens the bar lines up with the page's text column: the site
+   title on its left edge, the menu on its right edge. */
 @include breakpoint($large) {
-  .greedy-nav .visible-links li.masthead__menu-item--lg {
-    width: 188px - 16px;
-    padding-right: 0;
-    white-space: normal;
-    line-height: 1.15;
-    a { padding: 0; margin-right: 0; text-wrap: balance; } // the column already leaves the gap
+  // Starts where the text starts; on wide screens it also ends where the text ends,
+  // and on narrower ones it runs to the edge of the bar, where the menu still fits.
+  .masthead__menu {
+    @include span(10 of 12 last);
+    @include prefix(0.5 of 12);
   }
-  // Less padding, so the two-line title fits inside the 70px bar, centred on the menu.
-  .masthead__inner-wrap { padding-top: 0.72em; padding-bottom: 0.72em; }
-  // No hover bar under the two-line title: it would run the width of the column.
-  .greedy-nav .visible-links li.masthead__menu-item--lg a::before { display: none; }
+  .greedy-nav .visible-links { display: flex; align-items: center; width: 100%; min-width: max-content; }
+  .greedy-nav .visible-links a { margin: 0 0.8rem; }
+  // The site title on two lines, centred on the menu, and without a hover bar.
+  .greedy-nav .visible-links li.masthead__menu-item--lg {
+    margin-right: auto; padding-right: 1rem; width: 9.6em; white-space: normal; line-height: 1.15;
+    a { margin: 0; padding: 0; text-wrap: balance; }
+    a::before { display: none; }
+  }
+  .masthead__inner-wrap { padding-top: 0.69em; padding-bottom: 0.69em; }
+  .greedy-nav .visible-links li:last-child a { margin-right: 0; }
 }
 @include breakpoint($x-large) {
-  .greedy-nav .visible-links li.masthead__menu-item--lg { width: 263px - 16px; }
+  .masthead__menu { @include suffix(2 of 12); }
 }
 
 /* "Laid out by grammar": the post as vstf lays it out, in place of the post */
@@ -168,3 +173,20 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
 .pub__links a { display: inline-block; margin: 0 0 0 0.5em; padding: 0.05em 0.7em; font-size: 0.75em; font-weight: 600; border: 1px solid $border-color; border-radius: 999px; text-decoration: none; vertical-align: 0.1em; }
 .pub__links a + a { margin-left: 0.35em; }
 .pub__links a:hover { border-color: $link-color; }
+
+/* Home: the profile, in the page instead of a sidebar */
+.home-profile { display: grid; grid-template-columns: 9.5em 1fr; gap: 0 1.8em; align-items: start; margin: 0 0 2.4em; }
+.home-profile__photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid $border-color; }
+.home-profile__title { margin: 0 0 0.15em; font-size: 2.4em; line-height: 1.1; letter-spacing: -0.02em; }
+.home-profile__meta { margin: 0 0 0.9em; color: $gray; font-size: 0.8em; font-variant: all-small-caps; letter-spacing: 0.06em; }
+.home-profile__intro { margin: 0 0 1em; }
+.home-profile__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4em 0.5em; font-size: 0.78em; }
+.home-profile__links li { margin: 0; }
+.home-profile__links a { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.2em 0.75em; border: 1px solid $border-color; border-radius: 999px; color: $text-color; text-decoration: none; }
+.home-profile__links a:hover { border-color: $link-color; color: $link-color; }
+.home-profile__links i { color: $gray; }
+@media (max-width: 600px) {
+  .home-profile { grid-template-columns: 1fr; }
+  .home-profile__photo { width: 7.5em; margin-bottom: 1em; }
+  .home-profile__title { font-size: 1.9em; }
+}

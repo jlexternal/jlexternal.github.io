@@ -1,0 +1,16 @@
+{%- assign author = site.author -%}
+<div class="home-profile">
+<img class="home-profile__photo" src="{{ base_path }}/images/{{ author.avatar }}" alt="{{ author.name }}" width="400" height="500">
+<div class="home-profile__text">
+<h1 class="home-profile__title">{{ page.title }}</h1>
+<p class="home-profile__meta">{{ author.name }} · {{ author.location }} · {{ author.bio }}</p>
+<p class="home-profile__intro">Chasing curiosity through cognitive science, AI, math, philosophy, physics, music, people and business. The thread running through most of it is how people, and the stuff we build, make sense of an uncertain world.</p>
+<ul class="home-profile__links">
+{%- if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>{% endif -%}
+{%- if author.orcid %}<li><a href="{{ author.orcid }}"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>{% endif -%}
+{%- if author.researchgate %}<li><a href="{{ author.researchgate }}"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>{% endif -%}
+{%- if author.github %}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif -%}
+{%- if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif -%}
+</ul>
+</div>
+</div>

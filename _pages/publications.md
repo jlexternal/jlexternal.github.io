@@ -2,7 +2,7 @@
 layout: single
 title: "Publications"
 permalink: /publications/
-author_profile: true
+author_profile: false
 ---
 
 <h2 class="pubs__heading">Journal articles</h2>
