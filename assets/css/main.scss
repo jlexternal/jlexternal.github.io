@@ -104,7 +104,7 @@
 .vstf-post__info summary::-webkit-details-marker { display: none; }
 .vstf-post__info summary:hover, .vstf-post__info[open] summary { color: $link-color; border-color: $link-color; }
 .vstf-post__note { position: absolute; z-index: 5; top: calc(100% + 0.5em); left: -1em; width: 26em; max-width: 80vw;
-  padding: 0.8em 1em; background: #fffdf9; border: 1px solid $border-color; border-radius: 10px;
+  padding: 0.8em 1em; background: #fffcef; border: 1px solid $border-color; border-radius: 10px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); color: $text-color; font-size: 0.95em; line-height: 1.45; }
 .vstf-post__note p { margin: 0 0 0.6em; font-size: 1em; }
 .vstf-post__note p:last-child { margin: 0; }
@@ -154,7 +154,7 @@ h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
   font-variant: all-small-caps; letter-spacing: 0.06em; color: $gray; }
 .page__date strong { font-weight: 600; }
 .greedy-nav .visible-links li.masthead__menu-item--lg a { font-family: $header-font-family; font-weight: 600; color: $text-color; }
-.latest-post { background: #fffdf9; }
+.latest-post { background: #fffcef; }
 .latest-post__title { font-family: $header-font-family; }
 
 /* Publications: title, then authors, then where and when, then links */
