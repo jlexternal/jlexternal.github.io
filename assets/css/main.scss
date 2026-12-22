@@ -80,8 +80,15 @@
     padding-right: 0;
     white-space: normal;
     line-height: 1.15;
-    a { padding: 0; text-wrap: balance; }
+    a { padding: 0 0 calc(0.5rem + 2px); text-wrap: balance; } // 2px: Fraunces sits lower than Inter
   }
+  // The title's last line sits on the same line as the menu, so its hover bar
+  // falls below the text, as it does under Home and the rest.
+  .greedy-nav .visible-links li { vertical-align: bottom; }
+  // Less padding, so the two-line title fits inside the 70px bar.
+  .masthead__inner-wrap { padding-top: 0.55em; padding-bottom: 0.45em; }
+  // No hover bar under the two-line title: it would run the width of the column.
+  .greedy-nav .visible-links li.masthead__menu-item--lg a::before { display: none; }
 }
 @include breakpoint($x-large) {
   .greedy-nav .visible-links li.masthead__menu-item--lg { width: 263px - 16px; }
