@@ -4,7 +4,6 @@ date: 2026-11-30
 permalink: /posts/2026/11/equiangular-coding/
 redirect_from:
   - /posts/2026/12/equiangular-coding/
-preview_image: /images/equiangular-coding/original_note.png
 excerpt: "As far apart as possible, but not orthogonal: equiangular coding axes in an RNN's hidden layer, and how they connect to space-probe codes and sphere packing."
 tags:
   - neural representations
