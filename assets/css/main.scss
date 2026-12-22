@@ -70,3 +70,18 @@
 .tool-page__links a { margin-right: 1.2em; }
 .tool-frame { display: block; width: 100%; height: calc(100vh - 160px); min-height: 560px; max-height: 900px; border: 1px solid $border-color; border-radius: 12px; background: #fff; }
 .tool-page__fine { font-size: 0.8em; color: $gray; margin: 0.8em 0 0; }
+
+/* Masthead: on wide screens the site title sits over the sidebar, on two lines,
+   so that the menu starts where the page content starts. */
+@include breakpoint($large) {
+  .greedy-nav .visible-links li.masthead__menu-item--lg {
+    width: 188px - 16px;
+    padding-right: 0;
+    white-space: normal;
+    line-height: 1.15;
+    a { padding: 0; text-wrap: balance; }
+  }
+}
+@include breakpoint($x-large) {
+  .greedy-nav .visible-links li.masthead__menu-item--lg { width: 263px - 16px; }
+}
