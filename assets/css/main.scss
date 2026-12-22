@@ -12,6 +12,7 @@
 
 @import "vendor/breakpoint/breakpoint"; // media query mixins
 @import "variables";
+@import "fonts";
 @import "mixins";
 @import "vendor/susy/susy";
 
@@ -88,7 +89,7 @@
 
 /* "Laid out by grammar": the post as vstf lays it out, in place of the post */
 .vstf-post { margin: 0.8em 0 1.4em; font-size: 0.8em; color: $gray; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.9em; }
-.vstf-post__tabs { display: inline-flex; border: 1px solid $border-color; border-radius: 999px; padding: 2px; background: #fff; }
+.vstf-post__tabs { display: inline-flex; border: 1px solid $border-color; border-radius: 999px; padding: 2px; background: transparent; }
 .vstf-post__tab { font: inherit; font-weight: 600; color: $gray; background: none; border: 0; border-radius: 999px; padding: 0.3em 0.9em; cursor: pointer; }
 .vstf-post__tab:hover { color: $text-color; }
 .vstf-post__tab[aria-pressed="true"] { color: #fff; background: $link-color; }
@@ -99,7 +100,7 @@
 .vstf-post__info summary::-webkit-details-marker { display: none; }
 .vstf-post__info summary:hover, .vstf-post__info[open] summary { color: $link-color; border-color: $link-color; }
 .vstf-post__note { position: absolute; z-index: 5; top: calc(100% + 0.5em); left: -1em; width: 26em; max-width: 80vw;
-  padding: 0.8em 1em; background: #fff; border: 1px solid $border-color; border-radius: 10px;
+  padding: 0.8em 1em; background: #fffdf9; border: 1px solid $border-color; border-radius: 10px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); color: $text-color; font-size: 0.95em; line-height: 1.45; }
 .vstf-post__note p { margin: 0 0 0.6em; font-size: 1em; }
 .vstf-post__note p:last-child { margin: 0; }
@@ -138,3 +139,16 @@
   &[data-cues~=negation] .negation { --cue: var(--c-negation); text-decoration: underline 1px; text-underline-offset: 0.2em; }
   a { color: inherit; text-decoration: underline 1px var(--accent); text-underline-offset: 0.2em; }
 }
+
+
+/* Type: Fraunces for titles and headings, Inter for text; dates and labels in small capitals */
+.page__title { font-size: 2.4em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
+@media (max-width: 600px) { .page__title { font-size: 1.9em; } }
+h1, h2, h3, h4, h5, h6, .author__name, .latest-post__title { font-weight: 600; }
+.page__content { line-height: 1.7; }
+.page__meta, .page__date, .updates__date, .updates__kind, .latest-post__meta {
+  font-variant: all-small-caps; letter-spacing: 0.06em; color: $gray; }
+.page__date strong { font-weight: 600; }
+.greedy-nav .visible-links li.masthead__menu-item--lg a { font-family: $header-font-family; font-weight: 600; color: $text-color; }
+.latest-post { background: #fffdf9; }
+.latest-post__title { font-family: $header-font-family; }
