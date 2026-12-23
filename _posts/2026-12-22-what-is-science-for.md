@@ -28,9 +28,9 @@ I see two purposes:
 1. Science serves human curiosity.
 2. Science serves human flourishing.
 
-This is close to one of the [foundational debates in the philosophy of science](https://plato.stanford.edu/entries/scientific-realism/)[^realism]. Instrumentalists see a theory as a tool for making useful predictions. Scientific realists think it should tell us what’s really going on. My question is about what science is for, not what theories are, but the same tension runs through both - is it enough that something just simply works? AI makes that debate a lot less academic.
+This is close to one of the [foundational debates in the philosophy of science](https://plato.stanford.edu/entries/scientific-realism/)[^realism]. Instrumentalists see a theory as a tool for making useful predictions. Scientific realists think it should tell us what’s really going on. The debate is usually about what theories are. My question is about what science is for, but the same tension runs through both - is it enough that something just simply works? AI turns that debate from a philosophical question into a practical one.[^preprint]
 
-For curiosity, understanding is the whole point. For flourishing, maybe not. AI itself came out of science, and we’re still working out how to interpret it years after it became widely useful. And in general, I think people hold the second view. Think of how many times you’ve explained something scientifically fascinating and heard, “Cool, but why is that useful?”
+For curiosity, understanding is the whole point. For flourishing, maybe not. AI itself came out of science, and we’re still working out how to interpret it years after it became widely useful. And in general, I think most people care more about the second purpose. Think of how many times you’ve explained something scientifically fascinating and heard, “Cool, but how is that useful?”
 
 Utility has run ahead of understanding before. Steam engines were [pumping water out of mines by 1712](https://en.wikipedia.org/wiki/Newcomen_engine)[^newcomen], more than a century before [thermodynamics explained them](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516509)[^thermo]. We took [aspirin for about 70 years](https://news.vumc.org/lens/sir-john-vane-improbable-beginnings/) before anyone worked out how it relieves pain[^aspirin]. But those felt like exceptions. AI could make them the norm.
 
@@ -110,6 +110,8 @@ Maybe that’s the role of scientists now. We may not always be the first to rea
 [^rsi]: AI that keeps building better versions of itself. A 2026 TechCrunch overview covers what people mean by it, and why it isn’t here yet.
 
 [^realism]: See “Scientific Realism” in the Stanford Encyclopedia of Philosophy, which covers both sides.
+
+[^preprint]: For how the debate plays out in decision science, see our preprint: Palminteri et al., [“From theories to models to applications in decision science”](https://osf.io/preprints/psyarxiv/s594m_v2) (2026).
 
 [^newcomen]: The first working Newcomen engine was built in 1712 at a coalworks in Tipton, England.
 
