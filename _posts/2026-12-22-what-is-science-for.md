@@ -111,7 +111,7 @@ Maybe that’s the role of scientists now. We may not always be the first to rea
 
 [^realism]: See “Scientific Realism” in the Stanford Encyclopedia of Philosophy, which covers both sides.
 
-[^preprint]: For how the debate plays out in decision science, see our preprint: Palminteri et al., [“From theories to models to applications in decision science”](https://osf.io/preprints/psyarxiv/s594m_v2) (2026).
+[^preprint]: For how the debate plays out in decision science, see this preprint, which I contributed to: Palminteri et al., [“From theories to models to applications in decision science”](https://osf.io/preprints/psyarxiv/s594m_v2) (2026).
 
 [^newcomen]: The first working Newcomen engine was built in 1712 at a coalworks in Tipton, England.
 
